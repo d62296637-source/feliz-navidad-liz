@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf7ef">
+  <title>Feliz Navidad, Liz ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --cream: #fbf7ef;
+      --blue: #2c4c6b;
+      --gold: #c9a24b;
+      --red: #b83b3b;
+      --green: #2e5a44;
+      --ink: #2f2a25;
+      --shadow: 0 12px 35px rgba(44, 76, 107, .14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Montserrat, sans-serif;
+      line-height: 1.6;
+    }
+    button { font: inherit; }
+    section {
+      position: relative;
+      display: flex;
+      min-height: 100vh;
+      min-height: 100svh;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 20px;
+      text-align: center;
+      scroll-margin-top: 12px;
+    }
+    .lights {
+      position: fixed;
+      z-index: 5;
+      inset: 0 0 auto;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 10px;
+      pointer-events: none;
+    }
+    .bulb {
+      width: 10px;
+      height: 14px;
+      margin-top: -2px;
+      border-radius: 50% 50% 45% 45%;
+      animation: twinkle 1.8s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #f2c94c; box-shadow: 0 0 10px #f2c94c; }
+    .bulb:nth-child(4n+2) { background: #eb5757; box-shadow: 0 0 10px #eb5757; animation-delay: .4s; }
+    .bulb:nth-child(4n+3) { background: #6fcf97; box-shadow: 0 0 10px #6fcf97; animation-delay: .8s; }
+    .bulb:nth-child(4n) { background: #56ccf2; box-shadow: 0 0 10px #56ccf2; animation-delay: 1.2s; }
+    @keyframes twinkle {
+      from { opacity: .55; transform: scale(.95); }
+      to { opacity: 1; transform: scale(1.1); }
+    }
+    .snow {
+      position: fixed;
+      z-index: 4;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: white;
+      text-shadow: 0 0 6px rgba(44, 76, 107, .25);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    #portada { background: radial-gradient(circle at top, #fffdf8, #f1e6d2 65%, #e3d5be); }
+    .date {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font: 700 .95rem 'Cormorant Garamond', serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .star {
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 2.5rem;
+      text-shadow: 0 0 15px rgba(201, 162, 75, .45);
+    }
+    .cover-title, .merry-title, .signature {
+      font-family: 'Pinyon Script', cursive;
+      font-weight: 400;
+    }
+    .cover-title {
+      margin: 0 0 24px;
+      color: var(--blue);
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+    }
+    .music-btn {
+      display: flex;
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 14px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .85);
+      box-shadow: 0 10px 30px rgba(201, 162, 75, .25);
+      color: var(--blue);
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      transition: transform .25s ease, background .25s ease;
+    }
+    .music-btn:hover { transform: scale(1.06); background: #fff; }
+    .music-btn.playing {
+      border-color: var(--red);
+      color: var(--red);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(184, 59, 59, .3); }
+      50% { box-shadow: 0 0 0 16px rgba(184, 59, 59, 0); }
+    }
+    .play-icon { font-size: 1.6rem; }
+    .progress-wrap {
+      width: min(280px, 80vw);
+      height: 6px;
+      margin: 18px auto 8px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: rgba(44, 76, 107, .15);
+    }
+    .progress { width: 0; height: 100%; background: linear-gradient(90deg, var(--gold), var(--red)); }
+    .audio-status { min-height: 24px; color: #6b6156; font-size: .78rem; }
+    .village { margin-top: 26px; font-size: 1.8rem; letter-spacing: 8px; opacity: .85; }
+    .nav-btn {
+      margin-top: 26px;
+      padding: 11px 28px;
+      border: 0;
+      border-radius: 30px;
+      background: var(--blue);
+      box-shadow: 0 6px 18px rgba(44, 76, 107, .25);
+      color: #fff;
+      cursor: pointer;
+      font-size: .85rem;
+      letter-spacing: 1px;
+      transition: transform .2s, background .2s;
+    }
+    .nav-btn:hover { transform: translateY(-2px); background: #1f3952; }
+    #saludo { background: linear-gradient(180deg, #e8f1f8, #f8fbfe 55%, #dce7f2); }
+    .greeting-card, .letter-paper {
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+    .greeting-card {
+      max-width: 540px;
+      padding: 40px 28px;
+      border: 1px solid rgba(44, 76, 107, .15);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .88);
+    }
+    .merry-title {
+      color: var(--red);
+      font-size: clamp(3rem, 9vw, 4.8rem);
+      line-height: 1.05;
+    }
+    .friend-name {
+      margin: 4px 0 8px;
+      color: var(--blue);
+      font: 700 clamp(2rem, 6vw, 3rem) 'Cormorant Garamond', serif;
+    }
+    .subtitle { margin-bottom: 20px; color: var(--green); font-weight: 600; }
+    .tree { margin: 10px 0 18px; font-size: 4.5rem; line-height: 1.1; }
+    .friends { margin-top: -10px; font-size: 2rem; letter-spacing: 12px; }
+    .greeting-copy { margin: 18px 0 0; color: #4c4640; font-size: .95rem; }
+    #carta { background: linear-gradient(135deg, #c9dcef, #e7f0f9 50%, #d3e2f0); }
+    .letter-paper {
+      position: relative;
+      max-width: 640px;
+      padding: 42px 32px;
+      border: 1px solid rgba(201, 162, 75, .3);
+      border-radius: 16px;
+      background: #fffdf9;
+      text-align: left;
+    }
+    .stamp {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      padding: 4px 10px;
+      transform: rotate(6deg);
+      border: 2px dashed var(--red);
+      border-radius: 6px;
+      background: #fff5f5;
+      color: var(--red);
+      font-size: .75rem;
+      font-weight: 600;
+    }
+    .letter-header {
+      margin-bottom: 18px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eadfcd;
+      color: var(--blue);
+      font: 1.15rem 'Cormorant Garamond', serif;
+    }
+    .letter-body {
+      margin-bottom: 24px;
+      color: #3a322c;
+      font: 1.55rem/1.55 Caveat, cursive;
+    }
+    .letter-body p { margin: 0 0 14px; }
+    .signature { color: var(--red); font-size: 2.3rem; text-align: right; }
+    .letter-action { text-align: center; }
+    #cupones { background: radial-gradient(circle at bottom, #f4ece0, var(--cream)); }
+    .coupons-content { width: 100%; }
+    .section-heading {
+      margin: 0 0 8px;
+      color: var(--blue);
+      font: 2.3rem 'Cormorant Garamond', serif;
+    }
+    .section-desc { max-width: 480px; margin: 0 auto 28px; color: #6b6156; font-size: .92rem; }
+    .coupons-grid {
+      display: grid;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: 18px;
+    }
+    .coupon {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 18px;
+      border: 2px dashed var(--gold);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .05);
+      cursor: pointer;
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .coupon:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0, 0, 0, .09); }
+    .coupon:focus-visible, button:focus-visible { outline: 3px solid #386d99; outline-offset: 3px; }
+    .coupon-icon { font-size: 2rem; }
+    .coupon-title { margin: 4px 0 6px; color: var(--blue); font: 700 1.3rem 'Cormorant Garamond', serif; }
+    .coupon-text { color: #5e554d; font-size: .84rem; }
+    .coupon.redeemed { border-color: var(--red); opacity: .72; }
+    .coupon.redeemed::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      padding: 6px 16px;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      border: 2px solid white;
+      border-radius: 8px;
+      background: rgba(184, 59, 59, .94);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+      color: white;
+      content: "¡CANJEADO!";
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      pointer-events: none;
+    }
+    .bear-cart { margin-top: 32px; font-size: 2.2rem; }
+    .footer-note { margin-top: 10px; color: #7c7267; font-size: .8rem; }
+    @media (max-width: 480px) {
+      .letter-paper { padding: 62px 22px 28px; }
+      .stamp { top: 14px; right: 14px; }
+      .letter-body { font-size: 1.4rem; }
+      .village { font-size: 1.5rem; letter-spacing: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <audio id="bgMusic" src="tiktokio.com1798122612_dVM4VaihQsYAs60itHZJ.mp3" loop preload="metadata"></audio>
+
+  <main>
+    <section id="portada" aria-labelledby="cover-title">
+      <div class="reveal">
+        <div class="star" aria-hidden="true">★</div>
+        <p class="date">25 de Diciembre</p>
+        <h1 class="cover-title" id="cover-title">Un regalo para Liz</h1>
+        <button class="music-btn" id="playBtn" type="button" aria-label="Reproducir música" aria-pressed="false">
+          <span class="play-icon" id="playIcon" aria-hidden="true">▶</span>
+          <span id="playText">PLAY THE<br>MUSIC</span>
+        </button>
+        <div class="progress-wrap" role="progressbar" aria-label="Progreso de la música" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress" id="progress"></div>
+        </div>
+        <p class="audio-status" id="audioStatus" aria-live="polite">Toca el botón para iniciar la música</p>
+        <div class="village" aria-hidden="true">🌲 🏠 ⛪ 🏠 🌲</div>
+        <button class="nav-btn" type="button" data-target="saludo">Abrir tarjeta ↓</button>
+      </div>
+    </section>
+
+    <section id="saludo" aria-labelledby="greeting-title">
+      <div class="greeting-card reveal">
+        <div class="merry-title" id="greeting-title">Feliz Navidad</div>
+        <div class="friend-name">Liz</div>
+        <div class="subtitle">Para mi amiga Liz ✨</div>
+        <div class="tree" aria-hidden="true">🎄</div>
+        <div class="friends" aria-hidden="true">🧝‍♂️ 🐰 🎁</div>
+        <p class="greeting-copy">Que la magia de esta Navidad llene tu hogar de paz, risas y muchos momentos bonitos.</p>
+        <button class="nav-btn" type="button" data-target="carta">Leer carta ↓</button>
+      </div>
+    </section>
+
+    <section id="carta" aria-labelledby="letter-title">
+      <article class="letter-paper reveal">
+        <div class="stamp">NAVIDAD 2026</div>
+        <div class="letter-header" id="letter-title"><strong>De:</strong> Iván &nbsp;|&nbsp; <strong>Para:</strong> Liz</div>
+        <div class="letter-body">
+          <p>Querida amiga Liz:</p>
+          <p>En esta Navidad quería regalarte unas palabras sinceras para agradecerte por tu amistad, tu buena energía y por todos los momentos compartidos.</p>
+          <p>Deseo de corazón que esta época te traiga mucha calma, salud y alegrías junto a las personas que más quieres, y que el año que viene esté lleno de metas cumplidas y nuevas sonrisas.</p>
+          <p>Gracias por ser una gran amiga. ¡Disfruta muchísimo estas fiestas!</p>
+        </div>
+        <div class="signature">¡Feliz Navidad!<br>Con mucho cariño, Iván ✨</div>
+        <div class="letter-action"><button class="nav-btn" type="button" data-target="cupones">Ver tus cupones ↓</button></div>
+      </article>
+    </section>
+
+    <section id="cupones" aria-labelledby="coupon-heading">
+      <div class="coupons-content reveal">
+        <h2 class="section-heading" id="coupon-heading">Cupones Navideños</h2>
+        <p class="section-desc">Toca cualquier cupón para sellarlo y canjearlo cuando quieras.</p>
+        <div class="coupons-grid">
+          <button class="coupon" type="button" aria-pressed="false">
+            <div class="coupon-icon" aria-hidden="true">☕</div>
+            <div class="coupon-title">Café o Postre</div>
+            <div class="coupon-text">Válido por un café calientito o tu postre favorito.</div>
+          </button>
+          <button class="coupon" type="button" aria-pressed="false">
+            <div class="coupon-icon" aria-hidden="true">🎬</div>
+            <div class="coupon-title">Tarde de Películas</div>
+            <div class="coupon-text">Tú eliges la película y las palomitas corren por mi cuenta.</div>
+          </button>
+          <button class="coupon" type="button" aria-pressed="false">
+            <div class="coupon-icon" aria-hidden="true">🗣️</div>
+            <div class="coupon-title">Charla sin Prisa</div>
+            <div class="coupon-text">Válido para desahogarse, reír o ponernos al día.</div>
+          </button>
+        </div>
+        <div class="bear-cart" aria-hidden="true">🧸 🛒 🎁</div>
+        <div class="footer-note">Hecho con cariño para Liz · Navidad 2026</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const playButton = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const playText = document.getElementById('playText');
+    const audioStatus = document.getElementById('audioStatus');
+    const progress = document.getElementById('progress');
+    const progressTrack = document.querySelector('[role="progressbar"]');
+
+    document.querySelectorAll('[data-target]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.getElementById(button.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    document.querySelectorAll('.coupon').forEach((coupon) => {
+      coupon.addEventListener('click', () => {
+        const redeemed = coupon.classList.toggle('redeemed');
+        coupon.setAttribute('aria-pressed', String(redeemed));
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const revealItems = document.querySelectorAll('.reveal');
+      if (revealItems[0]) revealItems[0].classList.add('visible');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .15 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      document.querySelectorAll('.reveal').forEach((item) => item.classList.add('visible'));
+    }
+
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 36; i += 1) {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      flake.textContent = ['❄', '❅', '•'][i % 3];
+      flake.style.left = `${Math.random() * 100}vw`;
+      flake.style.fontSize = `${Math.random() * 10 + 10}px`;
+      flake.style.opacity = String(Math.random() * .65 + .25);
+      flake.style.animationDuration = `${Math.random() * 6 + 6}s`;
+      flake.style.animationDelay = `${Math.random() * 6}s`;
+      snow.appendChild(flake);
+    }
+
+    function updatePlayer(playing) {
+      playButton.classList.toggle('playing', playing);
+      playButton.setAttribute('aria-pressed', String(playing));
+      playButton.setAttribute('aria-label', playing ? 'Pausar música' : 'Reproducir música');
+      playIcon.textContent = playing ? '⏸' : '▶';
+      playText.innerHTML = playing ? 'PAUSE<br>MUSIC' : 'PLAY THE<br>MUSIC';
+    }
+
+    playButton.addEventListener('click', async () => {
+      if (!music.paused) {
+        music.pause();
+        return;
+      }
+      try {
+        await music.play();
+      } catch (error) {
+        audioStatus.textContent = 'No se pudo reproducir el audio. Comprueba que el MP3 esté junto a esta página.';
+      }
+    });
+
+    music.addEventListener('play', () => {
+      updatePlayer(true);
+      audioStatus.textContent = 'Reproduciendo tu canción ♪';
+    });
+    music.addEventListener('pause', () => {
+      updatePlayer(false);
+      if (!music.ended) audioStatus.textContent = 'Música en pausa';
+    });
+    music.addEventListener('ended', () => {
+      updatePlayer(false);
+      audioStatus.textContent = 'La música terminó';
+    });
+    music.addEventListener('error', () => {
+      audioStatus.textContent = 'No se pudo cargar el audio. Comprueba que el MP3 esté junto a esta página.';
+    });
+    music.addEventListener('timeupdate', () => {
+      const percent = Number.isFinite(music.duration) && music.duration > 0
+        ? (music.currentTime / music.duration) * 100
+        : 0;
+      progress.style.width = `${percent}%`;
+      progressTrack.setAttribute('aria-valuenow', String(Math.round(percent)));
+    });
+  </script>
+</body>
+</html>
