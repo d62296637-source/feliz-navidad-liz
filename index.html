@@ -114,6 +114,15 @@
       margin: 0 0 24px;
       color: var(--blue);
       font-size: clamp(2.8rem, 8vw, 4.5rem);
+      text-shadow: 0 3px 18px rgba(44, 76, 107, .12);
+    }
+    .cover-title::after {
+      display: block;
+      width: 70px;
+      height: 2px;
+      margin: 12px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      content: "";
     }
     .music-btn {
       display: flex;
@@ -187,6 +196,15 @@
       color: var(--red);
       font-size: clamp(3rem, 9vw, 4.8rem);
       line-height: 1.05;
+      text-shadow: 0 4px 18px rgba(184, 59, 59, .12);
+    }
+    .greeting-card {
+      border: 1px solid rgba(201, 162, 75, .38);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(201, 162, 75, .12) 0 2px, transparent 3px),
+        radial-gradient(circle at 88% 28%, rgba(184, 59, 59, .10) 0 2px, transparent 3px),
+        rgba(255, 255, 255, .88);
+      background-size: 26px 26px, 34px 34px, auto;
     }
     .friend-name {
       margin: 4px 0 8px;
@@ -196,6 +214,29 @@
     .subtitle { margin-bottom: 20px; color: var(--green); font-weight: 600; }
     .tree { margin: 10px 0 18px; font-size: 4.5rem; line-height: 1.1; }
     .friends { margin-top: -10px; font-size: 2rem; letter-spacing: 12px; }
+    .wish-ribbon {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .wish-ribbon span {
+      padding: 7px 12px;
+      border: 1px solid rgba(201, 162, 75, .45);
+      border-radius: 999px;
+      background: rgba(255, 253, 249, .92);
+      color: var(--green);
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .4px;
+    }
+    .ornament-row {
+      margin: 10px 0 2px;
+      color: var(--gold);
+      font-size: 1.35rem;
+      letter-spacing: 10px;
+    }
     .greeting-copy { margin: 18px 0 0; color: #4c4640; font-size: .95rem; }
     #carta { background: linear-gradient(135deg, #c9dcef, #e7f0f9 50%, #d3e2f0); }
     .letter-paper {
@@ -335,12 +376,18 @@
 
     <section id="saludo" aria-labelledby="greeting-title">
       <div class="greeting-card reveal">
+        <div class="ornament-row" aria-hidden="true">❦ ✦ ❦</div>
         <div class="merry-title" id="greeting-title">Feliz Navidad</div>
         <div class="friend-name">Ixchel</div>
         <div class="subtitle">Para mi amiga Ixchel ✨</div>
         <div class="tree" aria-hidden="true">🎄</div>
         <div class="friends" aria-hidden="true">🧝‍♂️ 🐰 🎁</div>
         <p class="greeting-copy">Que la magia de esta Navidad llene tu hogar de paz, risas y muchos momentos bonitos.</p>
+        <div class="wish-ribbon" aria-label="Deseos navideños">
+          <span>✨ Alegría</span>
+          <span>💛 Buenas vibras</span>
+          <span>🌟 Nuevos sueños</span>
+        </div>
         <button class="nav-btn" type="button" data-target="carta">Leer carta ↓</button>
       </div>
     </section>
